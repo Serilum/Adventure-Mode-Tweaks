@@ -15,7 +15,11 @@ public class ForgeBlockEvents {
 	}
 
 	@SubscribeEvent
-	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
-		BlockEvents.onRightClickBlock(e.getLevel(), e.getEntity(), e.getHand(), e.getPos(), e.getHitVec());
+	public static boolean onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+		if (!BlockEvents.onRightClickBlock(e.getLevel(), e.getEntity(), e.getHand(), e.getPos(), e.getHitVec())) {
+			return true;
+		}
+
+		return false;
 	}
 }

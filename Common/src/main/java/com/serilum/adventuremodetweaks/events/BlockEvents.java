@@ -2,6 +2,7 @@ package com.serilum.adventuremodetweaks.events;
 
 import com.serilum.adventuremodetweaks.features.BedCheck;
 import com.serilum.adventuremodetweaks.features.BoatCheck;
+import com.serilum.adventuremodetweaks.features.CampfireCheck;
 import com.serilum.adventuremodetweaks.features.MinecartCheck;
 import com.serilum.adventuremodetweaks.features.TNTCheck;
 import com.serilum.adventuremodetweaks.util.Util;
@@ -44,6 +45,13 @@ public class BlockEvents {
 			if (!MinecartCheck.placeMinecart(level, player, targetBlockPos, handStack)) {
 				return false;
 			}
+		}
+
+		if (CampfireCheck.itemCanLightCampfire(handStack, targetBlockState)) {
+			CampfireCheck.lightCampfire(player, interactionHand, hitVec);
+
+			// The client passes, so its use packet still reaches the server.
+			return level.isClientSide();
 		}
 
 		return true;

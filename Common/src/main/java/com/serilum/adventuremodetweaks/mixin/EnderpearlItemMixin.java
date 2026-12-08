@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = EnderpearlItem.class, priority = 1001)
-public class EnderPearlItemMixin {
+public class EnderpearlItemMixin {
 	@Inject(method = "use", at = @At(value = "HEAD"), cancellable = true)
 	public void use(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir) {
 		if (EnderPearlCheck.shouldBlockThrownEnderPearl(level, player)) {
