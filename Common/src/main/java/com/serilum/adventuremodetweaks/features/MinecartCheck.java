@@ -43,6 +43,7 @@ public class MinecartCheck {
 	public static boolean placeMinecart(Level level, Player player, BlockPos targetBlockPos, ItemStack handStack) {
 		BlockState blockState = level.getBlockState(targetBlockPos);
 
+		@SuppressWarnings("deprecation")
 		RailShape railShape = blockState.getBlock() instanceof BaseRailBlock ? blockState.getValue(((BaseRailBlock)blockState.getBlock()).getShapeProperty()) : RailShape.NORTH_SOUTH;
 		double offset = 0.0F;
 		if (railShape.isAscending()) {

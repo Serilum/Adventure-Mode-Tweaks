@@ -29,6 +29,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean preventUseOfEnderPearls = false;
 	@Entry public static boolean preventBedSleeping = false;
 	@Entry public static boolean preventLightningTNT = false;
+	@Entry public static boolean allowLightingCampfires = true;
 
 	@Entry public static boolean preventFishing = false;
 	@Entry public static boolean preventFishingRodHookedEntities = true;
@@ -86,6 +87,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("preventLightningTNT", Arrays.asList(
 			"Prevents Adventure Mode players from lighting TNT with a flint & steel."
+		));
+		configMetaData.put("allowLightingCampfires", Arrays.asList(
+			"Allows Adventure Mode players to light campfires with a flint & steel or fire charge."
 		));
 
 		configMetaData.put("preventFishing", Arrays.asList(
