@@ -1,7 +1,6 @@
 package com.serilum.adventuremodetweaks.features;
 
 import com.serilum.adventuremodetweaks.config.ConfigHandler;
-import com.serilum.adventuremodetweaks.mixin.MinecartItemAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -53,7 +52,7 @@ public class MinecartCheck {
 
 		Vec3 vec = new Vec3((double)targetBlockPos.getX() + (double)0.5F, (double)targetBlockPos.getY() + (double)0.0625F + offset, (double)targetBlockPos.getZ() + (double)0.5F);
 
-		AbstractMinecart abstractMinecart = AbstractMinecart.createMinecart(level, vec.x, vec.y, vec.z, ((MinecartItemAccessor)handStack.getItem()).getType(), EntitySpawnReason.SPAWN_ITEM_USE, handStack, player);
+		AbstractMinecart abstractMinecart = AbstractMinecart.createMinecart(level, vec.x, vec.y, vec.z, EntitySpawnReason.SPAWN_ITEM_USE, handStack, player);
 		if (abstractMinecart != null) {
 			if (level instanceof ServerLevel serverLevel) {
 				serverLevel.addFreshEntity(abstractMinecart);

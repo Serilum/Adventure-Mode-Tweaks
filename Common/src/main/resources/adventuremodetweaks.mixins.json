@@ -6,7 +6,6 @@
   "mixins": [
     "EnderpearlItemMixin",
     "FishingHookMixin",
-    "MinecartItemAccessor",
     "PlayerMixin",
     "ServerLevelMixin"
   ],

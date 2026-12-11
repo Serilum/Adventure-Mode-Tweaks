@@ -1,7 +1,7 @@
 package com.serilum.adventuremodetweaks.mixin;
 
 import com.serilum.adventuremodetweaks.features.FishingCheck;
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;

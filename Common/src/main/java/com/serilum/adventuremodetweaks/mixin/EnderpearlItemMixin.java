@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+
 @Mixin(value = EnderpearlItem.class, priority = 1001)
 public class EnderpearlItemMixin {
 	@Inject(method = "use", at = @At(value = "HEAD"), cancellable = true)

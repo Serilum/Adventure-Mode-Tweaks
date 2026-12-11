@@ -1,6 +1,6 @@
 package com.serilum.adventuremodetweaks.features;
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.adventuremodetweaks.config.ConfigHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
