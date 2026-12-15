@@ -16,6 +16,19 @@ public class FishingCheck {
 		return Util.isInAdventureMode(player);
 	}
 
+	public static boolean shouldBlockFishingLoot(FishingHook fishingHook) {
+		if (!ConfigHandler.preventFishingLoot) {
+			return false;
+		}
+
+		Player player = getPlayerOwner(fishingHook);
+		if (player == null) {
+			return false;
+		}
+
+		return Util.isInAdventureMode(player);
+	}
+
 	public static boolean shouldBlockEntityHook(FishingHook fishingHook) {
 		if (!ConfigHandler.preventFishingRodHookedEntities) {
 			return false;
