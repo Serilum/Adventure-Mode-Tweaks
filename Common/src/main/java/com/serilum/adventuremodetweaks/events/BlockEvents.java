@@ -3,6 +3,8 @@ package com.serilum.adventuremodetweaks.events;
 import com.serilum.adventuremodetweaks.features.BedCheck;
 import com.serilum.adventuremodetweaks.features.BoatCheck;
 import com.serilum.adventuremodetweaks.features.CampfireCheck;
+import com.serilum.adventuremodetweaks.features.ContainerCheck;
+import com.serilum.adventuremodetweaks.features.DoorCheck;
 import com.serilum.adventuremodetweaks.features.MinecartCheck;
 import com.serilum.adventuremodetweaks.features.TNTCheck;
 import com.serilum.adventuremodetweaks.util.Util;
@@ -31,6 +33,14 @@ public class BlockEvents {
 		}
 
 		if (TNTCheck.targetBlockIsTNTAndShouldBeBlocked(targetBlock)) {
+			return false;
+		}
+
+		if (ContainerCheck.targetBlockIsContainerAndShouldBeBlocked(level, targetBlockPos, targetBlock)) {
+			return false;
+		}
+
+		if (DoorCheck.targetBlockIsDoorAndShouldBeBlocked(targetBlock)) {
 			return false;
 		}
 
