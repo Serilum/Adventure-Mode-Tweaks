@@ -15,10 +15,15 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean preventAttackingCreatureMobs = false;
 	@Entry public static boolean preventAttackingMonsterMobs = false;
 	@Entry public static boolean preventEntityInteraction = false;
+	@Entry public static boolean preventChestInteraction = false;
+	@Entry public static boolean preventContainerInteraction = false;
+	@Entry public static boolean preventDoorInteraction = false;
+	@Entry public static boolean preventArmorStandInteraction = false;
 
 	@Entry public static boolean preventDestroyingPaintings = true;
 	@Entry public static boolean preventDestroyingItemFrames = true;
 	@Entry public static boolean preventLootingItemFrames = false;
+	@Entry public static boolean preventPlacingItemsInItemFrames = false;
 
 	@Entry public static boolean preventBreakingMinecarts = false;
 	@Entry public static boolean allowPlacingMinecarts = true;
@@ -32,6 +37,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean allowLightingCampfires = true;
 
 	@Entry public static boolean preventFishing = false;
+	@Entry public static boolean preventFishingLoot = false;
 	@Entry public static boolean preventFishingRodHookedEntities = true;
 
 	@Entry public static boolean preventUseOfLeads = false;
@@ -52,6 +58,18 @@ public class ConfigHandler extends DuskConfig {
 		configMetaData.put("preventEntityInteraction", Arrays.asList(
 			"Disables right-click interactions with entities while in Adventure Mode."
 		));
+		configMetaData.put("preventChestInteraction", Arrays.asList(
+			"Stops Adventure Mode players from opening chests, barrels, shulker boxes, ender chests and chest boats or minecarts."
+		));
+		configMetaData.put("preventContainerInteraction", Arrays.asList(
+			"Stops Adventure Mode players from using other blocks that hold items, such as furnaces, hoppers and shelves."
+		));
+		configMetaData.put("preventDoorInteraction", Arrays.asList(
+			"Stops Adventure Mode players from opening doors, trapdoors and fence gates by hand."
+		));
+		configMetaData.put("preventArmorStandInteraction", Arrays.asList(
+			"Stops Adventure Mode players from taking or placing items on armor stands."
+		));
 
 		configMetaData.put("preventDestroyingPaintings", Arrays.asList(
 			"Adventure Mode players can't break paintings. In vanilla Minecraft this is allowed."
@@ -61,6 +79,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("preventLootingItemFrames", Arrays.asList(
 			"Stops Adventure Mode players from taking items from item frames."
+		));
+		configMetaData.put("preventPlacingItemsInItemFrames", Arrays.asList(
+			"Stops Adventure Mode players from putting items into empty item frames."
 		));
 
 		configMetaData.put("preventBreakingMinecarts", Arrays.asList(
@@ -94,6 +115,9 @@ public class ConfigHandler extends DuskConfig {
 
 		configMetaData.put("preventFishing", Arrays.asList(
 			"Adventure Mode players can't use fishing rods."
+		));
+		configMetaData.put("preventFishingLoot", Arrays.asList(
+			"Adventure Mode players can still cast fishing rods and hook entities, but can't catch fish, treasure or junk."
 		));
 		configMetaData.put("preventFishingRodHookedEntities", Arrays.asList(
 			"Stops players with fishing rods from hooking entities in Adventure Mode."
