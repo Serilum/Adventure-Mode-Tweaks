@@ -2,6 +2,7 @@ package com.serilum.adventuremodetweaks.mixin;
 
 import com.serilum.adventuremodetweaks.features.FishingCheck;
 import com.natamus.collective.functions.TaskFunctions;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -26,6 +27,13 @@ public abstract class FishingHookMixin {
 			TaskFunctions.enqueueCollectiveServerTask(level.getServer(), () -> {
 				this.remove(Entity.RemovalReason.DISCARDED);
 			}, 1);
+		}
+	}
+
+	@Inject(method = "catchingFish(Lnet/minecraft/core/BlockPos;)V", at = @At(value = "HEAD"), cancellable = true)
+	private void catchingFish(BlockPos blockPos, CallbackInfo ci) {
+		if (FishingCheck.shouldBlockFishingLoot((FishingHook)(Object)this)) {
+			ci.cancel();
 		}
 	}
 

@@ -17,4 +17,11 @@ public class ForgeEntityEvents {
 			e.setCanceled(true);
 		}
 	}
+
+	@SubscribeEvent
+	public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific e) {
+		if (!EntityEvents.onEntityInteract(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null)) {
+			e.setCanceled(true);
+		}
+	}
 }

@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="adventuremodetweaks"
-version="2.0"
+version="3.0"
 displayName="Adventure Mode Tweaks"
 displayURL="https://serilum.com/mod/adventure-mode-tweaks"
 authors="Serilum"
@@ -23,7 +23,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
     modId="collective"
     type="required"
     mandatory=true
-    versionRange="[8.88,)"
+    versionRange="[9.0,)"
     ordering="NONE"
     side="BOTH"
 
