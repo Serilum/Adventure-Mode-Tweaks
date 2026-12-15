@@ -87,9 +87,21 @@ public class EntityEvents {
 			return false;
 		}
 
+		if (ContainerCheck.entityIsChestVehicleAndShouldBeBlocked(targetEntity)) {
+			return false;
+		}
+
+		if (ArmorStandCheck.entityIsArmorStandAndShouldBeBlocked(targetEntity)) {
+			return false;
+		}
+
 		ItemStack handStack = player.getItemInHand(interactionHand);
 		Item handItem = handStack.getItem();
 		if (LeadCheck.itemUsedIsALeadAndShouldBeBlocked(handItem)) {
+			return false;
+		}
+
+		if (ItemFrameCheck.itemIsPlacedInItemFrameAndShouldBeBlocked(targetEntity, handStack)) {
 			return false;
 		}
 
