@@ -4,6 +4,7 @@
   "package": "com.serilum.adventuremodetweaks.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "BasePressurePlateBlockMixin",
     "EnderpearlItemMixin",
     "FishingHookMixin",
     "MinecartItemAccessor",
