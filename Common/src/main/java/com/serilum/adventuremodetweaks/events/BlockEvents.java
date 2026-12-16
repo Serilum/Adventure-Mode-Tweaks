@@ -6,6 +6,7 @@ import com.serilum.adventuremodetweaks.features.CampfireCheck;
 import com.serilum.adventuremodetweaks.features.ContainerCheck;
 import com.serilum.adventuremodetweaks.features.DoorCheck;
 import com.serilum.adventuremodetweaks.features.MinecartCheck;
+import com.serilum.adventuremodetweaks.features.RedstoneCheck;
 import com.serilum.adventuremodetweaks.features.TNTCheck;
 import com.serilum.adventuremodetweaks.util.Util;
 import net.minecraft.core.BlockPos;
@@ -41,6 +42,10 @@ public class BlockEvents {
 		}
 
 		if (DoorCheck.targetBlockIsDoorAndShouldBeBlocked(targetBlock)) {
+			return false;
+		}
+
+		if (RedstoneCheck.targetBlockIsLeverOrButtonAndShouldBeBlocked(targetBlock)) {
 			return false;
 		}
 
