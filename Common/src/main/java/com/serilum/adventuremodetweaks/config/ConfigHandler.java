@@ -19,11 +19,14 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean preventContainerInteraction = false;
 	@Entry public static boolean preventDoorInteraction = false;
 	@Entry public static boolean preventArmorStandInteraction = false;
+	@Entry public static boolean preventLeverAndButtonInteraction = false;
+	@Entry public static boolean preventPressurePlateActivation = false;
 
 	@Entry public static boolean preventDestroyingPaintings = true;
 	@Entry public static boolean preventDestroyingItemFrames = true;
 	@Entry public static boolean preventLootingItemFrames = false;
 	@Entry public static boolean preventPlacingItemsInItemFrames = false;
+	@Entry public static boolean preventRotatingItemFrames = false;
 
 	@Entry public static boolean preventBreakingMinecarts = false;
 	@Entry public static boolean allowPlacingMinecarts = true;
@@ -70,6 +73,12 @@ public class ConfigHandler extends DuskConfig {
 		configMetaData.put("preventArmorStandInteraction", Arrays.asList(
 			"Stops Adventure Mode players from taking or placing items on armor stands."
 		));
+		configMetaData.put("preventLeverAndButtonInteraction", Arrays.asList(
+			"Stops Adventure Mode players from flipping levers and pressing buttons."
+		));
+		configMetaData.put("preventPressurePlateActivation", Arrays.asList(
+			"Adventure Mode players don't activate pressure plates by stepping on them."
+		));
 
 		configMetaData.put("preventDestroyingPaintings", Arrays.asList(
 			"Adventure Mode players can't break paintings. In vanilla Minecraft this is allowed."
@@ -82,6 +91,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("preventPlacingItemsInItemFrames", Arrays.asList(
 			"Stops Adventure Mode players from putting items into empty item frames."
+		));
+		configMetaData.put("preventRotatingItemFrames", Arrays.asList(
+			"Stops Adventure Mode players from rotating the item in an item frame."
 		));
 
 		configMetaData.put("preventBreakingMinecarts", Arrays.asList(

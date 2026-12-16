@@ -105,6 +105,10 @@ public class EntityEvents {
 			return false;
 		}
 
+		if (ItemFrameCheck.itemFrameIsRotatedAndShouldBeBlocked(targetEntity)) {
+			return false;
+		}
+
 		return true;
 	}
 }
